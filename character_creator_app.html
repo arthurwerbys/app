@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Criador de Personagens</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;background:#0f172a;color:white;margin:0;padding:20px}
+.container{max-width:900px;margin:auto}
+.card{background:#1e293b;padding:20px;border-radius:12px;margin-bottom:20px}
+input,select,textarea{width:100%;padding:8px;margin-top:6px;margin-bottom:12px;border-radius:6px;border:none}
+button{padding:10px 16px;border:none;border-radius:8px;background:#38bdf8;color:black;font-weight:bold;cursor:pointer}
+.character{background:#334155;padding:12px;border-radius:8px;margin-top:10px}
+h1{margin-top:0}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🧙 Criador de Personagens</h1>
+
+<div class="card">
+<h2>Criar personagem</h2>
+
+<label>Nome</label>
+<input id="name" />
+
+<label>Espécie</label>
+<select id="species">
+<option>Humano</option>
+<option>Alien</option>
+<option>Robô</option>
+<option>Mago</option>
+<option>Guerreiro</option>
+</select>
+
+<label>Poder</label>
+<input id="power" />
+
+<label>Personalidade</label>
+<input id="personality" />
+
+<label>História</label>
+<textarea id="story"></textarea>
+
+<button onclick="addCharacter()">Salvar personagem</button>
+</div>
+
+<div class="card">
+<h2>Meus personagens</h2>
+<div id="list"></div>
+</div>
+</div>
+
+<script>
+let characters = JSON.parse(localStorage.getItem('characters') || '[]');
+
+function save(){
+localStorage.setItem('characters',JSON.stringify(characters));
+}
+
+function render(){
+const list=document.getElementById('list');
+list.innerHTML='';
+characters.forEach((c,i)=>{
+const div=document.createElement('div');
+div.className='character';
+div.innerHTML=`
+<b>${c.name}</b><br>
+Espécie: ${c.species}<br>
+Poder: ${c.power}<br>
+Personalidade: ${c.personality}<br>
+História: ${c.story}
+`;
+list.appendChild(div);
+});
+}
+
+function addCharacter(){
+const c={
+name:document.getElementById('name').value,
+species:document.getElementById('species').value,
+power:document.getElementById('power').value,
+personality:document.getElementById('personality').value,
+story:document.getElementById('story').value
+};
+
+if(!c.name)return alert('Digite um nome');
+
+characters.push(c);
+save();
+render();
+
+document.getElementById('name').value='';
+document.getElementById('power').value='';
+document.getElementById('personality').value='';
+document.getElementById('story').value='';
+}
+
+render();
+</script>
+</body>
+</html>
